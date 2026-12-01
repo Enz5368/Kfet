@@ -1,7 +1,7 @@
 const socket=io(),$=s=>document.querySelector(s);let orders=[];
 const esc=value=>String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function product(order){return order.itemLabel||Object.keys(order.items||{})[0]||'Commande'}
-function remaining(order){const started=Number(order.createdAt||order.id),seconds=Math.max(0,Math.ceil((started+900000-Date.now())/1000));return seconds?`${Math.floor(seconds/60)} min ${String(seconds%60).padStart(2,'0')} s`:'Bientôt prête'}
+function remaining(order){const started=Number(order.createdAt||order.id),seconds=Math.max(0,Math.ceil((started+1800000-Date.now())/1000));return seconds?`${Math.floor(seconds/60)} min ${String(seconds%60).padStart(2,'0')} s`:'Bientôt prête'}
 function card(order){return `<article class="order"><div class="order-top"><strong>${esc(order.client)}</strong><span>N° ${esc(order.number)}</span></div><p>${esc(product(order))}</p><div class="timer"><small>Temps restant</small><b>${remaining(order)}</b></div></article>`}
 function render(){const active=orders.filter(o=>!o.delivered),groups={waiting:active.filter(o=>!o.baked),cooking:active.filter(o=>o.baked&&!o.ready),ready:active.filter(o=>o.ready)};Object.entries(groups).forEach(([name,list])=>{$('#'+name).innerHTML=list.map(card).join('')||'<p class="none">Aucune commande</p>';$('#count-'+name).textContent=list.length});$('#empty').hidden=!!active.length}
 function setState(state){orders=state.orders||[];render()}socket.on('state:changed',setState);fetch('/api/state').then(r=>r.json()).then(setState);setInterval(render,1000);function clock(){$('#clock').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,30000)
