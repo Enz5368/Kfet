@@ -19,7 +19,10 @@ function replaceState(next){
   const write=db.transaction(()=>{db.prepare('DELETE FROM orders').run();db.prepare('DELETE FROM pizzas').run();db.prepare('DELETE FROM stock').run();const order=db.prepare('INSERT INTO orders VALUES (?,?)'),pizza=db.prepare('INSERT INTO pizzas VALUES (?,?)'),stock=db.prepare('INSERT INTO stock VALUES (?,?)');next.orders.forEach(o=>order.run(Number(o.id),JSON.stringify(o)));next.pizzas.forEach(p=>pizza.run(String(p.id),String(p.name)));Object.entries(next.stock).forEach(([id,value])=>stock.run(id,JSON.stringify(value)));});write();
 }
 const app=express(),server=http.createServer(app),io=new Server(server);
-app.use(express.json({limit:'1mb'}));app.use(express.static(path.join(__dirname,'public')));
+app.use(express.json({limit:'1mb'}));
+app.get('/',(req,res)=>res.sendFile(path.join(__dirname,'public','visitor.html')));
+app.get('/admin',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
+app.use(express.static(path.join(__dirname,'public')));
 app.get('/api/state',(req,res)=>res.json(state()));
 app.put('/api/state',(req,res)=>{try{replaceState(req.body);const current=state();io.emit('state:changed',current);res.json(current)}catch(error){res.status(400).json({error:error.message})}});
 io.on('connection',socket=>socket.emit('state:changed',state()));

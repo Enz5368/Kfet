@@ -2,6 +2,7 @@
     const defaultPizzas=[{id:'pizzaSaumon',name:'Saumon'},{id:'pizzaThon',name:'Thon'},{id:'pizzaRoyale',name:'Royale'}];
     let orders=[], pizzas=[...defaultPizzas], stock={}, selected=null, croqueQuantities={croqueChevre:0,croqueJambon:0};
     const socket=io();
+    document.querySelector('#ordersTable thead tr').insertBefore(Object.assign(document.createElement('th'),{textContent:'Prête'}),document.querySelector('#ordersTable thead tr th:nth-last-child(2)'));
     function save(){fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({orders,pizzas,stock})}).catch(()=>toast('Impossible de synchroniser avec le serveur'))}
     function setState(state){orders=state.orders||[];pizzas=state.pizzas||[];stock=state.stock||{};render()}
     const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
@@ -36,9 +37,9 @@
     function products(){return[...pizzas.map(p=>({id:p.id,name:'Pizza '+p.name,type:'pizza',icon:'🍕'})),{id:'croqueChevre',name:'Croque chèvre miel',type:'croque',icon:'🥪'},{id:'croqueJambon',name:'Croque jambon fromage',type:'croque',icon:'🥪'},{id:'nuggets',name:'Nuggets',type:'nuggets',icon:'🍗'}]}
     function render(){
       const q=$('#search').value.trim().toLocaleLowerCase('fr'),times=waitingTimes();const shown=orders.filter(o=>o.client.toLocaleLowerCase('fr').includes(q));
-      $('#orderList').innerHTML=shown.map(o=>`<tr class="${o.delivered?'done-row':''}"><td class="num">${o.number}</td><td class="client"><strong>${esc(o.client)}</strong><small>${o.time}</small></td><td class="item">${esc(item(o))}</td><td>${waitLabel(o,times)}</td><td>${o.paid?'✓ Payé':'En attente'}</td><td>${o.baked?'✓ Enfourné':'À préparer'}</td><td>${check(o,'delivered','Livré',!o.baked)}</td><td><button class="del" data-action="delete" data-id="${o.id}">×</button></td></tr>`).join('');$('#ordersTable').hidden=!shown.length;$('#orderEmpty').hidden=!!shown.length;
+      $('#orderList').innerHTML=shown.map(o=>`<tr class="${o.delivered?'done-row':''}"><td class="num">${o.number}</td><td class="client"><strong>${esc(o.client)}</strong><small>${o.time}</small></td><td class="item">${esc(item(o))}</td><td>${waitLabel(o,times)}</td><td>${o.paid?'✓ Payé':'En attente'}</td><td>${o.baked?'✓ Enfourné':'À préparer'}</td><td>${check(o,'ready','Prête',!o.baked)}</td><td>${check(o,'delivered','Livré',!o.ready)}</td><td><button class="del" data-action="delete" data-id="${o.id}">×</button></td></tr>`).join('');$('#ordersTable').hidden=!shown.length;$('#orderEmpty').hidden=!!shown.length;
       const unpaid=orders.filter(o=>!o.paid&&!o.delivered);$('#payList').innerHTML=unpaid.map(o=>`<tr><td class="num">${o.number}</td><td class="client"><strong>${esc(o.client)}</strong><small>${o.time}</small></td><td class="item">${esc(item(o))}</td><td>${check(o,'paid','Marquer payé')}</td></tr>`).join('');$('#payTable').hidden=!unpaid.length;$('#payEmpty').hidden=!!unpaid.length;
-      ['pizza','croque','nuggets'].forEach(type=>{$('#k'+type[0].toUpperCase()+type.slice(1)).innerHTML=orders.filter(o=>!o.delivered&&info(orderId(o)).type===type).slice().sort((a,b)=>a.id-b.id).map(o=>`<article class="ticket"><strong>${esc(o.client)}</strong><p>${esc(item(o))}</p>${check(o,'baked','Enfourné')}</article>`).join('')||'<p class="help">Aucune commande.</p>'});
+      ['pizza','croque','nuggets'].forEach(type=>{$('#k'+type[0].toUpperCase()+type.slice(1)).innerHTML=orders.filter(o=>!o.delivered&&info(orderId(o)).type===type).slice().sort((a,b)=>a.id-b.id).map(o=>`<article class="ticket"><strong>${esc(o.client)}</strong><p>${esc(item(o))}</p>${check(o,'baked','Enfourné')} ${check(o,'ready','Prête',!o.baked)}</article>`).join('')||'<p class="help">Aucune commande.</p>'});
       renderStock();renderChoices();
     }
     function renderChoices(){
