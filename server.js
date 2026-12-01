@@ -15,6 +15,10 @@ if(!db.prepare('SELECT 1 FROM pizzas LIMIT 1').get()){const add=db.prepare('INSE
 if(!db.prepare('SELECT 1 FROM stock LIMIT 1').get()){const add=db.prepare('INSERT INTO stock VALUES (?,?)');Object.entries(defaults).forEach(([id,value])=>add.run(id,JSON.stringify(value)));}
 function state(){return {orders:db.prepare('SELECT data FROM orders ORDER BY id DESC').all().map(r=>JSON.parse(r.data)),pizzas:db.prepare('SELECT id,name FROM pizzas ORDER BY rowid').all(),stock:Object.fromEntries(db.prepare('SELECT id,data FROM stock').all().map(r=>[r.id,JSON.parse(r.data)]))};}
 function replaceState(next){
+  const receivedAt=Date.now();
+  if(Array.isArray(next.orders))next.orders.forEach(order=>{
+    if(!Number.isFinite(Number(order.createdAt)))order.createdAt=receivedAt;
+  });
   if(!Array.isArray(next.orders)||!Array.isArray(next.pizzas)||!next.stock||typeof next.stock!=='object')throw Error('Données invalides');
   const write=db.transaction(()=>{db.prepare('DELETE FROM orders').run();db.prepare('DELETE FROM pizzas').run();db.prepare('DELETE FROM stock').run();const order=db.prepare('INSERT INTO orders VALUES (?,?)'),pizza=db.prepare('INSERT INTO pizzas VALUES (?,?)'),stock=db.prepare('INSERT INTO stock VALUES (?,?)');next.orders.forEach(o=>order.run(Number(o.id),JSON.stringify(o)));next.pizzas.forEach(p=>pizza.run(String(p.id),String(p.name)));Object.entries(next.stock).forEach(([id,value])=>stock.run(id,JSON.stringify(value)));});write();
 }
