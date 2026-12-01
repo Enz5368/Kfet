@@ -19,7 +19,7 @@ function replaceState(next){
   if(Array.isArray(next.orders))next.orders.forEach(order=>{
     if(!Number.isFinite(Number(order.createdAt)))order.createdAt=receivedAt;
     if(!Number.isFinite(Number(order.deliveryAt))){
-      const estimate=Number(order.estimatedMinutes)||30;
+      const estimate=Number(order.estimatedMinutes)||15;
       order.deliveryAt=Number(order.createdAt)+estimate*60*1000;
     }
   });
