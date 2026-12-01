@@ -26,12 +26,12 @@
         pending.filter(o=>info(orderId(o)).type===type).forEach(o=>{
           const slots=Math.min(capacity,Math.max(1,cookingSlots(o,type)));
           if(used&&used+slots>capacity){batch++;used=0}
-          used+=slots;times.set(o.id,(batch+1)*15);
+          used+=slots;times.set(o.id,(batch+1)*30);
         });
       });
       return times;
     }
-    function waitLabel(o,times){if(o.delivered)return '<span class="wait done">Livré</span>';const minutes=times.get(o.id)||15;return `<span class="wait ${o.baked?'cooking':''}">${o.baked?'En cuisson · ':'~'}${minutes} min</span>`}
+    function waitLabel(o,times){if(o.delivered)return '<span class="wait done">Livré</span>';const minutes=times.get(o.id)||30;return `<span class="wait ${o.baked?'cooking':''}">${o.baked?'En cuisson · ':'~'}${minutes} min</span>`}
     function check(o,field,label,disabled=false){return `<button class="check ${o[field]?'active':''}" data-action="${field}" data-id="${o.id}" ${disabled?'disabled':''}>${label}</button>`}
     function status(o){return `<span>${o.paid?'✓ Payé':'À payer'} · ${o.baked?'✓ Enfourné':'À préparer'} · ${o.delivered?'✓ Livré':'À livrer'}</span>`}
     function products(){return[...pizzas.map(p=>({id:p.id,name:'Pizza '+p.name,type:'pizza',icon:'🍕'})),{id:'croqueChevre',name:'Croque chèvre miel',type:'croque',icon:'🥪'},{id:'croqueJambon',name:'Croque jambon fromage',type:'croque',icon:'🥪'},{id:'nuggets',name:'Nuggets',type:'nuggets',icon:'🍗'}]}
