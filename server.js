@@ -18,6 +18,10 @@ function replaceState(next){
   const receivedAt=Date.now();
   if(Array.isArray(next.orders))next.orders.forEach(order=>{
     if(!Number.isFinite(Number(order.createdAt)))order.createdAt=receivedAt;
+    if(!Number.isFinite(Number(order.deliveryAt))){
+      const estimate=Number(order.estimatedMinutes)||30;
+      order.deliveryAt=Number(order.createdAt)+estimate*60*1000;
+    }
   });
   if(!Array.isArray(next.orders)||!Array.isArray(next.pizzas)||!next.stock||typeof next.stock!=='object')throw Error('Données invalides');
   const write=db.transaction(()=>{db.prepare('DELETE FROM orders').run();db.prepare('DELETE FROM pizzas').run();db.prepare('DELETE FROM stock').run();const order=db.prepare('INSERT INTO orders VALUES (?,?)'),pizza=db.prepare('INSERT INTO pizzas VALUES (?,?)'),stock=db.prepare('INSERT INTO stock VALUES (?,?)');next.orders.forEach(o=>order.run(Number(o.id),JSON.stringify(o)));next.pizzas.forEach(p=>pizza.run(String(p.id),String(p.name)));Object.entries(next.stock).forEach(([id,value])=>stock.run(id,JSON.stringify(value)));});write();

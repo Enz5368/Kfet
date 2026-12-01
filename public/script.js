@@ -3,7 +3,7 @@
     let orders=[], pizzas=[...defaultPizzas], stock={}, selected=null, croqueQuantities={croqueChevre:0,croqueJambon:0};
     const socket=io();
     document.querySelector('#ordersTable thead tr').insertBefore(Object.assign(document.createElement('th'),{textContent:'Prête'}),document.querySelector('#ordersTable thead tr th:nth-last-child(2)'));
-    function save(){fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({orders,pizzas,stock})}).catch(()=>toast('Impossible de synchroniser avec le serveur'))}
+    function save(){const times=waitingTimes();orders.forEach(o=>{if(!o.delivered&&!Number.isFinite(Number(o.estimatedMinutes)))o.estimatedMinutes=times.get(o.id)||30});fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({orders,pizzas,stock})}).catch(()=>toast('Impossible de synchroniser avec le serveur'))}
     function setState(state){orders=state.orders||[];pizzas=state.pizzas||[];stock=state.stock||{};render()}
     const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
     function info(id){const p=pizzas.find(x=>x.id===id);if(p)return{name:'Pizza '+p.name,type:'pizza',icon:'🍕'};if(id==='croque'||id==='croqueChevre')return{name:'Croque chèvre miel (×2)',type:'croque',icon:'🥪'};if(id==='croqueJambon')return{name:'Croque jambon fromage (×2)',type:'croque',icon:'🥪'};return{name:'Nuggets (×15)',type:'nuggets',icon:'🍗'}}
