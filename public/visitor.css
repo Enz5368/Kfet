@@ -11,3 +11,9 @@ main{width:min(1600px,calc(100% - 28px));margin:14px auto}
 h3{font-size:15px}.lane header p{font-size:10px}.lane header b{min-width:24px;height:24px;font-size:11px}
 .cards{padding:8px}.order{margin-bottom:7px;padding:10px;border-radius:10px}.order strong{font-size:15px}.order-top span,.timer small{font-size:10px}.order p{margin:2px 0 8px;font-size:12px}.timer{padding-top:7px}.timer b{font-size:12px}.none{padding:24px 12px;font-size:12px}
 @media(max-width:780px){main{width:calc(100% - 18px);margin:9px auto}.board{gap:8px}.lane>header{padding:10px}.cards{padding:7px}}
+
+/* Tickets ultra-compacts : une seule ligne par commande. */
+.board{align-items:start}
+.order{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:31px;margin:0 0 3px;padding:4px 7px;border-radius:6px;line-height:1.15}
+.order-top{display:contents}.order strong{grid-column:1;font-size:13px}.order-top span{display:none}.order p{grid-column:2;margin:0;overflow:hidden;font-size:11px;text-overflow:ellipsis;white-space:nowrap}.timer{grid-column:3;padding:0;border:0}.timer small{display:none}.timer b{display:block;font-size:10px;white-space:nowrap}
+@media(max-width:780px){.order{grid-template-columns:22px minmax(0,1fr) auto;gap:5px;padding:5px 6px}.timer b{font-size:9px}}
