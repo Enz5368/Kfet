@@ -24,3 +24,7 @@ body{background:radial-gradient(circle at 8% 12%,#ffffffa8 0 2px,transparent 3px
 body::before{content:"❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄";position:fixed;inset:0;z-index:0;overflow:hidden;padding-top:5vh;color:#ffffffb8;font-size:clamp(23px,2.4vw,42px);letter-spacing:7vw;line-height:4.7;pointer-events:none;white-space:normal}
 main{position:relative;z-index:1}.lane{border-color:#b9d1c0;background:#fffdfb;box-shadow:0 6px 16px #173a2612}.lane>header{border-color:#d6e5d9;background:#f7fbf7}.waiting{border-top:4px solid #b7273b}.cooking{border-top:4px solid #c78424}.ready{border-top:4px solid #167851}.waiting header>span{background:#f9e3e6;color:#a91f34}.cooking header>span{background:#fbefd9;color:#9e5c10}.ready header>span{background:#dff3e7;color:#126942}.lane header b{background:#f3e7d2;color:#8c5711}.order{border-color:#d8e6db;background:#ffffff}.timer b{color:#b7273b}.ready .timer b{color:#167851}
 @media(prefers-reduced-motion:reduce){body::before{display:none}}
+
+/* Les deux scènes restent dans les coins libres, sous le tableau. */
+.board::before{content:"🎄";position:fixed;z-index:0;bottom:-12px;left:2.5vw;font-size:clamp(88px,10vw,170px);filter:drop-shadow(0 7px 5px #28563635);pointer-events:none}
+body::after{content:"🎅\A 🧱🧱\A 🧱🧱";position:fixed;z-index:0;right:2.5vw;bottom:-7px;color:#fff;font-size:clamp(36px,4.7vw,72px);line-height:.63;filter:drop-shadow(0 7px 5px #54201830);pointer-events:none;white-space:pre;text-align:center}
