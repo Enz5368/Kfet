@@ -17,3 +17,10 @@ h3{font-size:15px}.lane header p{font-size:10px}.lane header b{min-width:24px;he
 .order{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:7px;min-height:31px;margin:0 0 3px;padding:4px 7px;border-radius:6px;line-height:1.15}
 .order-top{display:contents}.order strong{grid-column:1;font-size:13px}.order-top span{display:none}.order p{grid-column:2;margin:0;overflow:hidden;font-size:11px;text-overflow:ellipsis;white-space:nowrap}.timer{grid-column:3;padding:0;border:0}.timer small{display:none}.timer b{display:block;font-size:10px;white-space:nowrap}
 @media(max-width:780px){.order{grid-template-columns:22px minmax(0,1fr) auto;gap:5px;padding:5px 6px}.timer b{font-size:9px}}
+
+/* Édition Noël : sapin, rouge de fête et neige discrète. */
+:root{--ink:#163725;--muted:#587061;--line:#c8ddce;--soft:#eef5ef;--lav:#b7273b;--green:#167851;--amber:#a76513;--blue:#226b47}
+body{background:radial-gradient(circle at 8% 12%,#ffffffa8 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,#ffffffa8 0 2px,transparent 3px),radial-gradient(circle at 28% 80%,#ffffff90 0 1px,transparent 2px),#e5f0e7}
+body::before{content:"❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄  ·  ❄";position:fixed;inset:0;z-index:0;overflow:hidden;padding-top:5vh;color:#ffffffb8;font-size:clamp(23px,2.4vw,42px);letter-spacing:7vw;line-height:4.7;pointer-events:none;white-space:normal}
+main{position:relative;z-index:1}.lane{border-color:#b9d1c0;background:#fffdfb;box-shadow:0 6px 16px #173a2612}.lane>header{border-color:#d6e5d9;background:#f7fbf7}.waiting{border-top:4px solid #b7273b}.cooking{border-top:4px solid #c78424}.ready{border-top:4px solid #167851}.waiting header>span{background:#f9e3e6;color:#a91f34}.cooking header>span{background:#fbefd9;color:#9e5c10}.ready header>span{background:#dff3e7;color:#126942}.lane header b{background:#f3e7d2;color:#8c5711}.order{border-color:#d8e6db;background:#ffffff}.timer b{color:#b7273b}.ready .timer b{color:#167851}
+@media(prefers-reduced-motion:reduce){body::before{display:none}}
