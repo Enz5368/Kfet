@@ -49,7 +49,7 @@
     .sub { font-size:11px; line-height:1.1; }
     #clock { font-size:13px; font-weight:500; }
     main { width:min(1180px,calc(100% - 32px)); margin:26px auto 64px; }
-    .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; max-width:670px; margin:0 auto 28px; padding:3px; overflow:visible; border:0; border-radius:12px; background:#e9e9ee; box-shadow:none; }
+    .tabs { display:grid; grid-template-columns:repeat(6,1fr); gap:2px; max-width:900px; margin:0 auto 28px; padding:3px; overflow:visible; border:0; border-radius:12px; background:#e9e9ee; box-shadow:none; }
     .tab { min-width:0; height:36px; padding:0 10px; border-radius:9px; color:#66666c; font-size:13px; font-weight:600; }
     .tab.active { color:#1d1d1f; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.12); }
     .tab:hover { background:transparent; color:#1d1d1f; }
@@ -100,6 +100,8 @@
     .empty { padding:60px 20px; }
     .kitchen-grid { gap:14px; }
     .kitchen-column { min-height:330px; padding:18px; border:1px solid #ededf0; border-radius:20px; }
+    [data-pane="croques"] .kitchen-column,[data-pane="pizza"] .kitchen-column,[data-pane="nuggets"] .kitchen-column { max-width:760px; margin:0 auto; }
+    .kitchen-head { margin:-28px -28px 22px; }
     .kitchen-column h2 { font-size:16px; letter-spacing:-.025em; }
     .ticket { padding:15px; margin-bottom:9px; border:1px solid #e9e9ed; border-radius:15px; background:#fff; box-shadow:none; }
     .ticket strong { font-size:16px; }
@@ -118,7 +120,7 @@
       .top { padding:10px 14px; }
       .brand { min-width:0; } h1 { font-size:15px; } .sub { display:none; }
       main { width:calc(100% - 20px); margin:12px auto 28px; }
-      .tabs { position:sticky; top:68px; z-index:10; grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:14px; }
+      .tabs { position:sticky; top:68px; z-index:10; grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:14px; }
       .tab { height:42px; padding:0 4px; font-size:11px; }
       .panel { border-radius:18px; } .pad { padding:18px; } .pad > h2 { font-size:19px; } .help { margin-bottom:17px; }
       .form-top { gap:10px; } .form-top .primary { width:100%; height:52px; }
@@ -132,7 +134,35 @@
       .tools input { grid-column:1 / -1; width:100%; height:44px; } .quiet { height:42px; padding:0 8px; }
       .table-wrap { -webkit-overflow-scrolling:touch; } table { min-width:640px; } th,td { padding:13px 12px; }
       .check { min-height:42px; } .del { width:42px; height:42px; }
-      .kitchen-column { min-height:0; padding:14px; } .ticket { padding:14px; } .ticket .check { height:44px; }
+      .kitchen-head { margin:-18px -18px 16px; } .kitchen-column { min-height:0; padding:14px; } .ticket { padding:14px; } .ticket .check { height:44px; }
       .stock-card { padding:17px 12px; }
     }
+
+    /* Univers éditorial sobre, inspiré de la référence fournie. */
+    :root { --ink:#191919; --muted:#707070; --line:#dedede; --paper:#fff; --blue:#191919; --orange:#191919; --shadow:none; }
+    body { background:#fff; color:var(--ink); letter-spacing:0; }
+    .top { background:#fff; border-bottom:1px solid #ddd; backdrop-filter:none; }
+    .logo { background:#1b1b1b; border-radius:0; }
+    h1 { font-family:Georgia,serif; font-size:20px; font-weight:400; letter-spacing:.02em; }
+    .sub, #clock { color:#666; }
+    main { margin-top:35px; }
+    .tabs { max-width:900px; background:#fff; border-bottom:1px solid #ddd; border-radius:0; padding:0; }
+    .tab, .tab.active, .tab.active:hover { height:46px; border-radius:0; background:#fff; box-shadow:none; color:#222; }
+    .tab { font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+    .tab.active { border-bottom:2px solid #191919; }
+    .tab:hover { color:#777; }
+    .panel { border:1px solid #e5e5e5; border-radius:0; box-shadow:none; }
+    .pad > h2, .head h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:0; }
+    .head { border-color:#e5e5e5; }
+    input, .choice, .pizza, .picker, .stock-card, .kitchen-column, .ticket { border-radius:0; }
+    input:focus { border-color:#222; outline:1px solid #222; box-shadow:none; }
+    .primary, .primary:hover { border-radius:0; background:#1b1b1b; color:#fff; box-shadow:none; transform:none; }
+    .choice:hover, .pizza:hover { border-color:#555; box-shadow:none; transform:none; }
+    .choice.selected, .pizza.selected { background:#f7f7f7; border-color:#222; box-shadow:none; }
+    .picker, .stock-form, th { background:#f7f7f7; }
+    .selection, .stock-count { color:#222; }
+    .quiet, .check, .toggle, .stock-actions button, .wait { border-radius:0; }
+    .quiet, .stock-actions button { color:#222; border-color:#cfcfcf; background:#fff; }
+    .wait { background:#f1f1f1; color:#333; }
+    .toast { border-radius:0; background:#222; }
 
