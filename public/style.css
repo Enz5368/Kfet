@@ -166,3 +166,15 @@
     .wait { background:#f1f1f1; color:#333; }
     .toast { border-radius:0; background:#222; }
 
+    @media (max-width:600px) {
+      #payTable { min-width:0; }
+      #payTable thead { display:none; }
+      #payTable tbody, #payTable tr, #payTable td { display:block; width:100%; }
+      #payTable tr { padding:16px; border-bottom:1px solid var(--line); }
+      #payTable tr:last-child { border-bottom:0; }
+      #payTable td { padding:3px 0; border:0; overflow-wrap:anywhere; }
+      #payTable .num::before { content:'Commande n° '; }
+      #payTable td:last-child { padding-top:10px; }
+      #payTable .check { width:100%; justify-content:center; }
+    }
+
