@@ -167,6 +167,35 @@
     .toast { border-radius:0; background:#222; }
 
     @media (max-width:600px) {
+      .top { position:static; }
+      h1 { font-size:16px; }
+      main { margin-top:12px; }
+      .tabs { position:static; grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .tab { font-size:11px; letter-spacing:0; }
+      input { font-size:16px; min-width:0; }
+      .cards { grid-template-columns:1fr; }
+      .choice { min-height:76px; }
+      .choice .emoji { float:right; }
+      .pizza-grid, .stock-grid { grid-template-columns:1fr; }
+      .stock-grid { padding:16px; }
+      .stock-card, .ticket { overflow-wrap:anywhere; }
+      .stock-actions { flex-wrap:wrap; }
+      .tools { grid-template-columns:1fr; }
+      .tools input { grid-column:auto; }
+      .tools .quiet { width:100%; }
+      #ordersTable { min-width:0; }
+      #ordersTable thead { display:none; }
+      #ordersTable tbody, #ordersTable tr, #ordersTable td { display:block; width:100%; }
+      #ordersTable tr { padding:16px; border-bottom:1px solid var(--line); }
+      #ordersTable tr:last-child { border-bottom:0; }
+      #ordersTable td { padding:4px 0; border:0; overflow-wrap:anywhere; }
+      #ordersTable .num::before { content:'Commande n° '; }
+      #ordersTable td:nth-child(5)::before { content:'Paiement : '; font-weight:600; }
+      #ordersTable td:nth-child(6)::before { content:'Cuisson : '; font-weight:600; }
+      #ordersTable td:nth-child(7), #ordersTable td:nth-child(8) { padding-top:8px; }
+      #ordersTable .check { width:100%; justify-content:center; }
+      #ordersTable .del { width:auto; padding:0 12px; }
+      #ordersTable .del::after { content:' Supprimer'; font-size:14px; }
       #payTable { min-width:0; }
       #payTable thead { display:none; }
       #payTable tbody, #payTable tr, #payTable td { display:block; width:100%; }
